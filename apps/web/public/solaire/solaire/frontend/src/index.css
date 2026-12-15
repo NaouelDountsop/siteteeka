@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-sun: #f2a900;
+  --color-night: #0d2b45;
+  --color-sky: #e8f1f8;
+  --color-leaf: #1d7a4f;
+  --color-paper: #fbfaf6;
+}
+
+body { @apply bg-paper text-night font-sans antialiased; }
+h1, h2, h3 { @apply font-display; }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }

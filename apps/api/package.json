@@ -1,0 +1,29 @@
+{
+  "name": "api",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "nest start --watch",
+    "start:dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "db:schema": "node -e \"const fs=require('node:fs');const {Client}=require('pg');const url=fs.readFileSync('.env','utf8').split(/\\r?\\n/).find(l=>l.startsWith('DATABASE_URL=')).slice(13);const sql=fs.readFileSync('sql/schema.sql','utf8');(async()=>{const c=new Client({connectionString:url,ssl:{rejectUnauthorized:false}});await c.connect();await c.query(sql);await c.end();console.log('SCHEMA_OK')})().catch(e=>{console.error(e);process.exit(1)})\"",
+    "db:seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.4.0",
+    "@nestjs/config": "^3.3.0",
+    "@nestjs/core": "^10.4.0",
+    "@nestjs/platform-express": "^10.4.0",
+    "@nestjs/typeorm": "^10.0.2",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "typeorm": "^0.3.20"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.4.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}

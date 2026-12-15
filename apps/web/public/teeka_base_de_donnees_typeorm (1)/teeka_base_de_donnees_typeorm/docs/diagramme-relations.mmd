@@ -1,0 +1,73 @@
+erDiagram
+    ADMINS {
+        uuid id PK
+        string email UK
+        string password_hash
+        string full_name
+    }
+    CATEGORIES {
+        uuid id PK
+        string name
+        string slug UK
+        uuid parent_id FK
+    }
+    BRANDS {
+        uuid id PK
+        string name UK
+        string slug UK
+    }
+    PRODUCTS {
+        uuid id PK
+        string reference
+        string name
+        string slug UK
+        string unit
+        decimal internal_price
+        boolean is_published
+        uuid category_id FK
+        uuid brand_id FK
+    }
+    PRODUCT_IMAGES {
+        uuid id PK
+        string url
+        uuid product_id FK
+    }
+    ATTRIBUTES {
+        uuid id PK
+        string name
+        string slug UK
+        string data_type
+    }
+    CATEGORY_ATTRIBUTES {
+        uuid id PK
+        uuid category_id FK
+        uuid attribute_id FK
+    }
+    PRODUCT_ATTRIBUTE_VALUES {
+        uuid id PK
+        uuid product_id FK
+        uuid attribute_id FK
+        string value
+    }
+    PRICE_INQUIRIES {
+        uuid id PK
+        uuid product_id FK
+        string full_name
+        string phone
+        string status
+    }
+    IMPORT_BATCHES {
+        uuid id PK
+        string file_name
+        string status
+    }
+
+    CATEGORIES ||--o{ CATEGORIES : parent_of
+    CATEGORIES ||--o{ PRODUCTS : contains
+    BRANDS o|--o{ PRODUCTS : identifies
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    CATEGORIES ||--o{ CATEGORY_ATTRIBUTES : configures
+    ATTRIBUTES ||--o{ CATEGORY_ATTRIBUTES : available_for
+    PRODUCTS ||--o{ PRODUCT_ATTRIBUTE_VALUES : has
+    ATTRIBUTES ||--o{ PRODUCT_ATTRIBUTE_VALUES : describes
+    PRODUCTS ||--o{ PRICE_INQUIRIES : receives
